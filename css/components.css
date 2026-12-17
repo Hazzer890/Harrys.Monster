@@ -482,3 +482,31 @@ p.glass {
 .case-meta .tech-pill,
 .case-back.btn-ghost { background: var(--card); }
 .case-back.btn-ghost:hover { background: var(--bg-2); }
+
+/* ===== Story on the timeline page: same reading style as a case page ===== */
+.story { margin-bottom: 1.6em; }
+.story h3 {
+  position: relative;
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  padding-left: 18px;
+  margin: 2em 0 0.55em;
+}
+.story h3::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.18em; bottom: 0.18em;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.story p {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  max-width: var(--reading-measure);
+  margin: 0 0 1.15em;
+}
+.about-panel:has(.story) { max-width: 760px; }
