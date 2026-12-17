@@ -9,11 +9,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = sorted(ROOT.glob("*.html"))
-NAV = re.compile(r'<ul class="nav-links">.*?</ul>', re.S)
+NAV = re.compile(
+    r'<button type="button" class="nav-toggle" aria-controls="nav-links".*?</button>\s*'
+    r'<ul class="nav-links" id="nav-links">.*?</ul>', re.S,
+)
 
 
 def nav_of(html):
-    """The nav list with per-page state stripped, so every page should match."""
+    """The toggle and nav list with per-page state stripped, so every page should match."""
     m = NAV.search(html)
     if not m:
         return None

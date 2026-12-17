@@ -137,6 +137,7 @@ body {
   gap: 14px;
   margin-bottom: 28px;
 }
+.section-head .section-title { margin-bottom: 0; }
 .section-index {
   font-family: var(--font-mono);
   font-size: 0.95rem;
@@ -151,6 +152,9 @@ body {
   padding: 0 20px;
   display: flex;
   justify-content: center;
+  /* Keep the closed bar's space in the page while drawers expand over it. */
+  align-items: flex-start;
+  height: calc(32px + 1.44rem);
 }
 .nav {
   position: relative;
@@ -202,7 +206,7 @@ body {
   pointer-events: none;
   transition: transform 0.3s var(--ease), width 0.3s var(--ease), opacity 0.15s;
 }
-@media (hover: hover) and (min-width: 641px) {
+@media (hover: hover) and (width > 44em) {
   .nav-link:hover { background: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -217,12 +221,12 @@ body {
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden;
-  transition: grid-template-rows 0.34s var(--ease), visibility 0s 0.34s;
+  transition: grid-template-rows 0.22s var(--ease), visibility 0s 0.22s;
 }
 .nav-drawer.open {
   grid-template-rows: 1fr;
   visibility: visible;
-  transition: grid-template-rows 0.34s var(--ease);
+  transition: grid-template-rows 0.22s var(--ease);
 }
 .nav-menu {
   min-height: 0;
@@ -231,9 +235,16 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   padding: 0 6px; /* with the pill's 8px, tiles sit 14px in from its edge */
-  transition: padding 0.34s var(--ease);
+  transition: padding 0.22s var(--ease);
 }
 .open > .nav-menu { padding: 10px 6px 6px; }
+@media (width > 44em) {
+  .nav-menu {
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
 #menu-guides { grid-template-columns: repeat(2, 1fr); }
 #menu-monsters { grid-template-columns: repeat(4, 1fr); }
 .nav-tile {
@@ -252,13 +263,13 @@ body {
 .nav-tile:hover { background: #dbe2ec; }
 /* Tiles drop in one after another as the drawer opens */
 .nav-tile { opacity: 0; transform: translateY(-10px) scale(0.96); transition: opacity 0.15s, transform 0.15s, background 0.2s; }
-.open .nav-tile { opacity: 1; transform: none; transition: opacity 0.3s, transform 0.4s var(--ease), background 0.2s; }
-.open .nav-tile:nth-child(2) { transition-delay: 0.04s; }
-.open .nav-tile:nth-child(3) { transition-delay: 0.08s; }
-.open .nav-tile:nth-child(4) { transition-delay: 0.12s; }
-.open .nav-tile:nth-child(5) { transition-delay: 0.16s; }
-.open .nav-tile:nth-child(6) { transition-delay: 0.2s; }
-.open .nav-tile:nth-child(n+7) { transition-delay: 0.24s; }
+.open .nav-tile { opacity: 1; transform: none; transition: opacity 0.18s, transform 0.22s var(--ease), background 0.2s; }
+.open .nav-tile:nth-child(2) { transition-delay: 0.02s; }
+.open .nav-tile:nth-child(3) { transition-delay: 0.04s; }
+.open .nav-tile:nth-child(4) { transition-delay: 0.06s; }
+.open .nav-tile:nth-child(5) { transition-delay: 0.08s; }
+.open .nav-tile:nth-child(6) { transition-delay: 0.1s; }
+.open .nav-tile:nth-child(n+7) { transition-delay: 0.12s; }
 .open .nav-tile:hover { transition-delay: 0s; }
 .nav-tile[aria-current] { box-shadow: inset 0 0 0 2px #4a6796; }
 .nav-tile-icon {

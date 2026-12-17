@@ -123,6 +123,7 @@ a.glass:hover,
   max-width: 480px;
   text-align: left;
 }
+.contact-form .btn:disabled { cursor: progress; opacity: 0.7; }
 .form-group { display: grid; gap: 6px; }
 .form-group label { font-size: 0.85rem; color: var(--ink-soft); font-weight: 500; }
 .form-group input,
@@ -150,7 +151,7 @@ a.glass:hover,
 .form-status.error { color: var(--danger); }
 
 .contact-alt { margin: 24px 0 0; color: var(--ink-mute); font-size: 0.92rem; }
-.contact-alt a { color: var(--accent); }
+.contact-alt a { color: var(--accent); overflow-wrap: anywhere; }
 .contact-alt a:hover { text-decoration: underline; }
 
 .contact-socials { display: flex; gap: 14px; margin-top: 24px; }
@@ -210,6 +211,7 @@ th, td { border: 1px solid var(--glass-brd); padding: 8px 12px; text-align: left
   padding: clamp(28px, 4vw, 52px);
   border-radius: var(--radius-lg);
 }
+.guide-hero-panel, .guide-content { overflow-wrap: anywhere; }
 .timeline-hero .section-title { font-size: clamp(2rem, 5vw, 3.1rem); margin-bottom: 16px; }
 .timeline-hero .contact-intro {
   max-width: 62ch;
@@ -266,7 +268,6 @@ th, td { border: 1px solid var(--glass-brd); padding: 8px 12px; text-align: left
 
 /* The wide reading panel */
 .guide-content { padding: var(--reading-pad); border-radius: var(--radius-lg); }
-.guide-content > section { scroll-margin-top: 96px; }
 .guide-content > section + section { margin-top: clamp(40px, 6vw, 68px); }
 .section-num {
   display: inline-block;
@@ -284,6 +285,7 @@ th, td { border: 1px solid var(--glass-brd); padding: 8px 12px; text-align: left
   display: block; max-width: 100%; height: auto;
   margin: 22px 0; border-radius: 14px; border: 1px solid var(--glass-brd);
 }
+.guide-content video { aspect-ratio: 16 / 9; background: var(--code-bg); }
 .guide-content :not(pre) > code { color: var(--accent); }
 
 /* Code blocks — plain, deliberately NOT terminal chrome */
@@ -366,7 +368,8 @@ th, td { border: 1px solid var(--glass-brd); padding: 8px 12px; text-align: left
 .scenario-a { color: var(--ink-soft); font-size: 0.92rem; }
 
 /* Tables */
-.guide-content table { margin: 18px 0; font-size: 0.92rem; }
+.guide-table { margin: 18px 0; overflow-x: auto; }
+.guide-table table { font-size: 0.92rem; overflow-wrap: normal; }
 .guide-content thead th { background: var(--surface-3); color: var(--ink); font-weight: 600; }
 .guide-content td { color: var(--ink-soft); vertical-align: top; }
 
@@ -377,10 +380,19 @@ th, td { border: 1px solid var(--glass-brd); padding: 8px 12px; text-align: left
   margin: clamp(36px, 5vw, 56px) 0; opacity: 0.6;
 }
 
+@media (width > 860px) {
+  .guide-toc { max-height: calc(100dvh - 112px); overflow-y: auto; }
+}
 @media (max-width: 860px) {
+  .section > .container { padding: 0; }
   .guide-layout { grid-template-columns: minmax(0, 1fr); }
   .guide-toc { position: static; }
   .mental-grid, .two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .guide-hero-panel, .guide-content { padding: 20px; }
+  .guide-table :is(th, td) { padding: 8px 6px; }
+  .cheat-row { grid-template-columns: 1fr; gap: 4px; }
 }
 
 /* ============================================================
@@ -444,7 +456,7 @@ th, td { border: 1px solid var(--glass-brd); padding: 8px 12px; text-align: left
   padding-left: 1.2em;
 }
 .case-body li { margin-bottom: 0.4em; }
-.case-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; align-items: start; margin: 1.5rem 0; }
+.case-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; align-items: start; margin: 1.5rem 0; }
 .case-figs figure { margin: 0; }
 .case-figs img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .case-figs figcaption { padding-top: 0.5rem; font-size: 0.85rem; color: var(--ink-mute); }

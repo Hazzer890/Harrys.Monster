@@ -46,39 +46,71 @@
       isl.replaceWith(svg);
       var dots = Array.prototype.map.call(svg.querySelectorAll('circle'), function (c) {
         // k scatters the growth so neighbouring dots swell by different amounts
-        return { el: c, x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), r: +c.getAttribute('r'), s: 1, k: 0.3 + Math.random() * 1.4 };
+        return { el: c, x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), r: +c.getAttribute('r'), s: 1, target: 1, k: 0.3 + Math.random() * 1.4 };
       });
       var REACH = 24, GROW = 0.18; // in dot-grid units; GROW is the extra size at the centre
-      var mouse = null, frame = 0;
+      var mouse = null, moved = false, frame = 0, visible = true;
       var step = function () {
         frame = 0;
         var busy = false;
         dots.forEach(function (d) {
-          var t = 1;
-          if (mouse) {
-            var f = Math.max(0, 1 - Math.hypot(d.x - mouse.x, d.y - mouse.y) / REACH);
-            t = 1 + GROW * d.k * f * f * (3 - 2 * f);
+          // Reuse the target while easing towards a stationary pointer.
+          if (moved) {
+            d.target = 1;
+            if (mouse && Math.abs(d.x - mouse.x) < REACH && Math.abs(d.y - mouse.y) < REACH) {
+              var f = Math.max(0, 1 - Math.hypot(d.x - mouse.x, d.y - mouse.y) / REACH);
+              d.target += GROW * d.k * f * f * (3 - 2 * f);
+            }
           }
+          var t = d.target;
+          if (t === d.s) return;
           if (Math.abs(t - d.s) < 0.003) {
-            if (d.s !== t) { d.s = t; d.el.setAttribute('r', d.r * t); }
+            d.s = t;
+            d.el.setAttribute('r', d.r * t);
             return;
           }
           d.s += (t - d.s) * 0.06; // eases in and out over about a second
           d.el.setAttribute('r', (d.r * d.s).toFixed(3));
           busy = true;
         });
+        moved = false;
         if (busy) frame = requestAnimationFrame(step);
       };
+      function setMouse(position) {
+        if (!position && !mouse) return;
+        mouse = position;
+        moved = true;
+        if (!frame) frame = requestAnimationFrame(step);
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[entries.length - 1].isIntersecting;
+          if (visible) return;
+          cancelAnimationFrame(frame);
+          frame = 0;
+          mouse = null;
+          moved = false;
+          dots.forEach(function (d) {
+            d.target = 1;
+            if (d.s === 1) return;
+            d.s = 1;
+            d.el.setAttribute('r', d.r);
+          });
+        }).observe(svg);
+      }
       addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse') return;
+        if (!visible || e.pointerType !== 'mouse') return;
         var b = svg.getBoundingClientRect();
-        mouse = { x: (e.clientX - b.left) * 96 / b.width, y: (e.clientY - b.top) * 65 / b.height };
-        if (!frame) frame = requestAnimationFrame(step);
+        if (!b.width || !b.height) return;
+        var x = (e.clientX - b.left) * 96 / b.width;
+        var y = (e.clientY - b.top) * 65 / b.height;
+        if (x < -REACH || x > 96 + REACH || y < -REACH || y > 65 + REACH) {
+          setMouse(null);
+          return;
+        }
+        setMouse({ x: x, y: y });
       });
-      document.documentElement.addEventListener('pointerleave', function () {
-        mouse = null;
-        if (!frame) frame = requestAnimationFrame(step);
-      });
+      document.documentElement.addEventListener('pointerleave', function () { setMouse(null); });
     }).catch(function () {}); // the static image stays
   }
 
@@ -86,35 +118,39 @@
   var yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();
 
-  /* ---- Mobile nav toggle ---- */
+  /* ---- Navigation: the mobile sheet and its dropdowns close together. ---- */
   var header = document.querySelector('.header');
+  var nav = document.querySelector('.nav');
   var toggle = document.querySelector('.nav-toggle');
-  if (header && toggle) {
-    toggle.addEventListener('click', function () {
-      var isOpen = header.classList.toggle('nav-open');
-      toggle.setAttribute('aria-expanded', isOpen);
-    });
-    document.querySelectorAll('a.nav-link, .nav-tile').forEach(function (link) {
-      link.addEventListener('click', function () {
-        header.classList.remove('nav-open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  /* ---- Nav dropdowns: one open at a time. With a mouse on desktop they open on
-     hover and close when the pointer moves to another top-row item or leaves the
-     pill; click (and Enter/Space)
-     toggles everywhere else. Outside click or Escape closes. ---- */
   var drops = document.querySelectorAll('.nav-drop');
-  var hoverNav = window.matchMedia('(hover: hover) and (min-width: 641px)');
+  var mobileNav = matchMedia('(max-width: 44em)');
+  var hoverNav = matchMedia('(hover: hover) and (width > 44em)');
   function setDrop(b, open) {
+    if (b.getAttribute('aria-expanded') === String(open)) return;
     b.setAttribute('aria-expanded', open);
-    document.getElementById(b.getAttribute('aria-controls')).parentNode.classList.toggle('open', open);
+    var drawer = document.getElementById(b.getAttribute('aria-controls')).parentNode;
+    drawer.inert = !open;
+    drawer.classList.toggle('open', open);
   }
   function closeDrops(except) {
     drops.forEach(function (b) { if (b !== except) setDrop(b, false); });
   }
+  function closeNav() {
+    closeDrops();
+    if (header.classList.contains('nav-open')) {
+      header.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+  toggle.addEventListener('click', function () {
+    if (header.classList.contains('nav-open')) {
+      closeNav();
+    } else {
+      header.classList.add('nav-open');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+  mobileNav.addEventListener('change', closeNav);
   drops.forEach(function (b) {
     b.addEventListener('mouseenter', function () {
       if (!hoverNav.matches) return;
@@ -128,31 +164,40 @@
       setDrop(b, open);
     });
   });
-  // Hovering anything else in the top row (plain links, logo, CV) closes them
-  document.querySelectorAll('a.nav-link, .nav-logo, .nav-cta').forEach(function (el) {
+  document.querySelectorAll('a.nav-link, .nav-logo').forEach(function (el) {
     el.addEventListener('mouseenter', function () {
       if (hoverNav.matches) closeDrops();
     });
   });
-  var navEl = document.querySelector('.nav');
-  if (navEl) navEl.addEventListener('mouseleave', function () {
+  nav.addEventListener('mouseleave', function () {
     if (hoverNav.matches) closeDrops();
   });
   document.addEventListener('click', function (e) {
-    if (!e.target.closest('.nav')) closeDrops();
+    if (!nav.contains(e.target) || e.target.closest('a')) closeNav();
+  });
+  document.addEventListener('focusin', function (e) {
+    if (!nav.contains(e.target)) closeNav();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeDrops();
+    if (e.key !== 'Escape') return;
+    var expanded = nav.querySelector('.nav-drop[aria-expanded="true"]');
+    if (expanded) {
+      setDrop(expanded, false);
+      expanded.focus();
+    } else if (header.classList.contains('nav-open')) {
+      closeNav();
+      toggle.focus();
+    }
   });
 
   /* ---- Nav hover chip: slides to the hovered link, fades in fresh on entry ---- */
-  var nav = document.querySelector('.nav');
   if (nav && window.matchMedia('(hover: hover)').matches) {
     var glide = document.createElement('span');
     glide.className = 'nav-glide';
     nav.appendChild(glide);
     nav.querySelectorAll('.nav-link').forEach(function (link) {
       link.addEventListener('mouseenter', function () {
+        if (!hoverNav.matches) return;
         // Coming from hidden, jump into place rather than slide from the last link
         glide.style.transition = glide.style.opacity === '1' ? '' : 'opacity 0.15s';
         glide.style.width = link.offsetWidth + 'px';
@@ -162,6 +207,7 @@
       });
     });
     function hideGlide() { glide.style.opacity = '0'; }
+    mobileNav.addEventListener('change', hideGlide);
     nav.addEventListener('mouseleave', hideGlide);
     nav.querySelectorAll('.nav-menu').forEach(function (m) { m.addEventListener('mouseenter', hideGlide); });
   }
@@ -171,18 +217,15 @@
      Interior pages link out to index.html#… and keep a static .active pill, so
      running the spy there would just clear it as unrelated sections scroll by. */
   var spySections = document.querySelectorAll('main section[id]');
-  var navLinks = document.querySelectorAll('a.nav-link');
-  var hasHashNav = Array.prototype.some.call(navLinks, function (link) {
-    return (link.getAttribute('href') || '').charAt(0) === '#';
-  });
-  if (hasHashNav && spySections.length && navLinks.length && 'IntersectionObserver' in window) {
+  var navLinks = nav.querySelectorAll('.nav-link');
+  if (nav.querySelector('a[href="#hero"]') && 'IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         var id = entry.target.getAttribute('id');
         navLinks.forEach(function (link) {
-          var href = link.getAttribute('href');
-          link.classList.toggle('active', href === '#' + id || href === 'index.html#' + id);
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id ||
+            link.getAttribute('aria-controls') === 'menu-' + id);
         });
       });
     }, { rootMargin: '-30% 0px -55% 0px' });
@@ -193,8 +236,10 @@
   var form = document.querySelector('.contact-form');
   if (form) {
     var status = form.querySelector('.form-status');
+    var submit = form.querySelector('button[type="submit"]');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (submit.disabled) return;
       var action = form.getAttribute('action');
       if (!action || action === '#') {
         if (status) {
@@ -207,22 +252,31 @@
         status.textContent = 'Sending...';
         status.className = 'form-status';
       }
+      var sent = new FormData(form);
+      submit.disabled = true;
       fetch(action, {
         method: 'POST',
-        body: new FormData(form),
+        body: sent,
         headers: { Accept: 'application/json' }
       }).then(function (res) {
         if (!res.ok) throw new Error('Failed');
+        var current = new FormData(form);
+        var unchanged = Array.from(sent).every(function (field) {
+          return current.get(field[0]) === field[1];
+        });
+        if (unchanged) form.reset();
         if (status) {
-          status.textContent = "Message sent! I'll get back to you soon.";
+          status.textContent = unchanged ? "Message sent! I'll get back to you soon." :
+            "Message sent. Your latest edits are still here and haven't been sent.";
           status.className = 'form-status success';
         }
-        form.reset();
       }).catch(function () {
         if (status) {
           status.textContent = 'Something went wrong. Please try again or email me directly.';
           status.className = 'form-status error';
         }
+      }).finally(function () {
+        submit.disabled = false;
       });
     });
   }

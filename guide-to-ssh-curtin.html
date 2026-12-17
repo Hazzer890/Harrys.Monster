@@ -25,9 +25,9 @@
   <link rel="preload" as="image" href="assets/images/sky-1000.webp?v=13" media="(max-width: 600px)">
   <link rel="stylesheet" href="css/reset.css?v=14">
   <link rel="stylesheet" href="css/variables.css?v=14">
-  <link rel="stylesheet" href="css/layout.css?v=17">
-  <link rel="stylesheet" href="css/components.css?v=16">
-  <link rel="stylesheet" href="css/responsive.css?v=15">
+  <link rel="stylesheet" href="css/layout.css?v=18">
+  <link rel="stylesheet" href="css/components.css?v=17">
+  <link rel="stylesheet" href="css/responsive.css?v=16">
 
 <script>
 (function(){var A='https://analytics.harrys.monster/e',v;
@@ -38,7 +38,7 @@ try{navigator.sendBeacon(A,JSON.stringify(o))}catch(e){}}
 function pv(){send({t:'pv',ref:document.referrer,q:location.search,ti:document.title,
 lang:navigator.language,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,
 sw:screen.width,sh:screen.height,w:innerWidth,h:innerHeight,dw:de.scrollWidth,dh:de.scrollHeight})}
-pv();addEventListener('hashchange',pv);
+addEventListener('DOMContentLoaded',pv,{once:true});addEventListener('hashchange',pv);
 try{new PerformanceObserver(function(l){var e=l.getEntries();lcp=Math.round(e[e.length-1].startTime)}).observe({type:'largest-contentful-paint',buffered:true});
 new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(!e.hadRecentInput)cls+=e.value})}).observe({type:'layout-shift',buffered:true})}catch(e){}
 addEventListener('scroll',function(){var s=(scrollY+innerHeight)/de.scrollHeight*100;if(s>ms)ms=s},{passive:true});
@@ -66,7 +66,13 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
     <nav class="nav" aria-label="Primary">
       <a href="index.html" class="nav-logo" aria-label="Harry Cassidy, home"><svg class="nav-mark" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 11.19c5.65 0 8.61-6.28 5.98-10.64-.17-.29.15-.69.43-.51C21.77 2.19 24 5.99 24 10.26c0 2.91-1 5.5-2.76 7.58l-3.11-1.07c.6-.56 1.12-1.2 1.55-1.9.98-1.6-1.22-2.59-2.92-1.78-1.44.69-3.05 1.08-4.75 1.08s-3.31-.39-4.75-1.08c-1.69-.81-3.89.17-2.92 1.78.42.69.94 1.33 1.55 1.9l-3.13 1.08C1 15.76 0 13.18 0 10.26 0 5.99 2.23 2.19 5.59.04c.28-.18.6.22.43.51C3.39 4.9 6.35 11.19 12 11.19z"/></svg></a>
 
-      <ul class="nav-links">
+      <button type="button" class="nav-toggle" aria-controls="nav-links" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li><a href="timeline.html" class="nav-link">Who am I?</a></li>
         <li class="nav-item"><button type="button" class="nav-link nav-drop" aria-expanded="false" aria-controls="menu-monsters">Monsters<svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -102,12 +108,6 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
           </div></div></li>
         <li><a href="index.html#contact" class="nav-link">Contact</a></li>
       </ul>
-
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
     </nav>
   </header>
 
@@ -204,7 +204,7 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
 
               <p>For example, to log in as student <code>20607591</code> on machine <code>a01</code> in lab <code>232</code>:</p>
               <pre data-label="terminal"><span class="tok-cmd">ssh</span> 20607591@lab232-a01.cs.curtin.edu.au</pre>
-              <img src="assets/images/SSH_Terminal.webp" alt="Terminal Excecution of SSH">
+              <img src="assets/images/SSH_Terminal.webp" alt="Connecting to a lab machine with SSH in a terminal" width="426" height="240" loading="lazy">
               <div class="callout callout-info">
                 <span class="callout-label">Picking a machine</span>
                 Any of the lab PCs work — but if you pick one someone is physically using, you'll be sharing the same processes and files with them. Stick to machines you know are unattended (early mornings and weekends are safe bets).
@@ -218,7 +218,7 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
 
               <h3>Step 1 — Install the extension</h3>
               <p>Open the Extensions panel (<code>Ctrl+Shift+X</code> / <code>⌘+Shift+X</code>) and install <strong>Remote Explorer</strong>. It pulls in <em>Remote — SSH</em> and the related Microsoft remote-development extensions automatically.</p>
-                <img src="assets/images/RemoteExplorer.png" alt="Remote Explorer Extension"
+              <img src="assets/images/RemoteExplorer.png" alt="Remote Explorer extension" width="811" height="187" loading="lazy">
 
               <h3>Step 2 — Add a remote host</h3>
               <ul>
@@ -235,10 +235,10 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
                 <li>Review the SSH fingerprint and accept it.</li>
                 <li>Enter your OASIS password when asked.</li>
               </ul>
-                <video width="530" height="360" autoplay muted>
-                  <source src="assets/videos/Connectingtossh.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
+              <video width="640" height="360" controls playsinline preload="none" aria-label="Connecting to a lab machine from VSCode">
+                <source src="assets/videos/Connectingtossh.mp4" type="video/mp4">
+                <a href="assets/videos/Connectingtossh.mp4">Download the connection walkthrough</a>
+              </video>
 
               <h3>Step 4 — Start working</h3>
               <p>You're in. The bottom-left status bar should show the lab machine's hostname in a green pill. Open the integrated terminal (<code>Ctrl+`</code>) and you're now running commands on Curtin's hardware.</p>
@@ -262,10 +262,10 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
                 <li><strong>Check the VPN.</strong> If you got disconnected, every SSH attempt will hang until it times out. Reconnect the VPN before trying again.</li>
                 <li><strong>Try a different lab machine.</strong> If a specific PC is offline, broken, or rebooting, swapping the host portion of the address (e.g. <code>lab232-a02</code> instead of <code>a01</code>) is the fastest fix.</li>
               </ul>
-                <video width="530" height="360" autoplay muted>
-                  <source src="assets/videos/notConnectingtossh.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
+              <video width="640" height="360" controls playsinline preload="none" aria-label="Troubleshooting a failed SSH connection">
+                <source src="assets/videos/notConnectingtossh.mp4" type="video/mp4">
+                <a href="assets/videos/notConnectingtossh.mp4">Download the troubleshooting walkthrough</a>
+              </video>
 
             </section>
 
@@ -274,7 +274,7 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
             <section id="contact">
               <span class="section-num">§ 07</span>
               <h2>Contact</h2>
-                <p>Stuck on a step or spotted something out of date? Reach out via contact form! </p>
+              <p>Stuck on a step or spotted something out of date? <a href="index.html#contact">Send me a message</a>.</p>
             </section>
 
           </article>
@@ -291,6 +291,6 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
       <p>Harry Cassidy &copy; <span id="year">2026</span> <span class="footer-note">This site collects just a little data :)</span></p>
     </div>
   </footer>
-  <script src="js/main.js?v=20" defer></script>
+  <script src="js/main.js?v=21" defer></script>
 </body>
 </html>

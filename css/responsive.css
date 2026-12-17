@@ -5,6 +5,7 @@
 @media (max-width: 1024px) {
   /* Mosaic unwinds: heading on top, cards back to one plain column */
   .projects-layout { grid-template-columns: 1fr; }
+  .projects-layout > .projects-rail { grid-column: auto; }
   .projects-layout > .projects-list { display: grid; gap: 26px; }
   /* :nth-child keeps this at the same specificity as the mosaic spans above,
      so load order decides — without it the spans leak into the narrow layout. */
@@ -15,12 +16,9 @@
   .card-grid .project-wrap:nth-child(even) { margin-top: 0; }
 }
 
-/* Hero restacks on narrow portrait screens: name, then actions, at the top
-   under the nav. The island stays pinned on the horizon below them, shrunk on
-   short phones so its top stays under the stacked buttons (about 350px down).
-   Landscape phones keep the side-by-side layout, which clears the island. */
-@media (max-width: 900px) and (orientation: portrait) {
-  :root { --island: min(35svh, calc(var(--horizon) - 350px)); }
+/* Keep the actions above the island on portrait and very narrow screens. */
+@media (orientation: portrait), (max-width: 520px) {
+  :root { --island: clamp(0px, var(--horizon) - 300px, 35svh); }
   .hero {
     grid-template-columns: 1fr;
     row-gap: clamp(16px, 3vw, 26px);
@@ -28,6 +26,16 @@
   }
   .hero .hero-name { grid-area: 1 / 1; justify-self: start; text-align: left; }
   .hero-actions { grid-area: 2 / 1; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero-actions .btn { padding-inline: 14px; }
+}
+
+@media (max-width: 520px) and (max-height: 500px) {
+  :root { --island: max(0px, var(--horizon) - 214px); }
+  .hero { padding-top: 90px; row-gap: 10px; }
+  .hero-actions .btn { padding-inline: 12px; }
 }
 
 @media (max-width: 900px) {
@@ -44,8 +52,9 @@
   .contact-panel { margin-left: 0; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 44em) {
   /* Pill nav collapses to brand + toggle; links drop into a sheet below it */
+  .header { height: 56px; }
   .nav { width: 100%; justify-content: space-between; gap: 8px; }
   .nav-toggle {
     display: inline-flex;
@@ -71,6 +80,9 @@
     top: calc(100% + 10px);
     left: 0;
     right: 0;
+    max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     flex-direction: column;
     gap: 2px;
     padding: 10px;
@@ -80,6 +92,7 @@
     box-shadow: 0 24px 60px -24px var(--shadow-strong);
   }
   .nav-open .nav-links { display: flex; }
+  .nav-links > li { flex: none; }
   .nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
   .nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -87,16 +100,16 @@
   .nav-glide { display: none; }
   .nav-link { display: block; width: 100%; margin: 0; text-align: left; border-radius: 12px; padding: 11px 14px; }
   .nav-menu, #menu-guides { grid-template-columns: 1fr; gap: 6px; }
-  #menu-monsters { grid-template-columns: 1fr 1fr; }
+  #menu-monsters { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
   .nav-menu { padding: 0; }
   .open > .nav-menu { padding: 10px 0; }
   /* Compact rows in the sheet: icon beside the label, corners matching the link chips */
   .nav-tile { flex-direction: row; gap: 10px; padding: 10px 12px; border-radius: 12px; text-align: left; }
   .nav-tile-icon { flex: none; width: 30px; height: 30px; }
   .nav-tile-icon svg { width: 15px; height: 15px; }
-  /* With the links hidden, space-between would strand the CV pill mid-bar
-     now that the logo is a small mark rather than the full name. */
-  .nav-cta { margin-left: auto; }
-
   .hero-actions .btn { flex: 1 1 auto; }
+}
+
+@media (max-width: 380px) {
+  .group-head .section-head { flex-direction: column; gap: 6px; }
 }

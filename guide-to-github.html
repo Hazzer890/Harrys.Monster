@@ -25,9 +25,9 @@
   <link rel="preload" as="image" href="assets/images/sky-1000.webp?v=13" media="(max-width: 600px)">
   <link rel="stylesheet" href="css/reset.css?v=14">
   <link rel="stylesheet" href="css/variables.css?v=14">
-  <link rel="stylesheet" href="css/layout.css?v=17">
-  <link rel="stylesheet" href="css/components.css?v=16">
-  <link rel="stylesheet" href="css/responsive.css?v=15">
+  <link rel="stylesheet" href="css/layout.css?v=18">
+  <link rel="stylesheet" href="css/components.css?v=17">
+  <link rel="stylesheet" href="css/responsive.css?v=16">
 
 <script>
 (function(){var A='https://analytics.harrys.monster/e',v;
@@ -38,7 +38,7 @@ try{navigator.sendBeacon(A,JSON.stringify(o))}catch(e){}}
 function pv(){send({t:'pv',ref:document.referrer,q:location.search,ti:document.title,
 lang:navigator.language,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,
 sw:screen.width,sh:screen.height,w:innerWidth,h:innerHeight,dw:de.scrollWidth,dh:de.scrollHeight})}
-pv();addEventListener('hashchange',pv);
+addEventListener('DOMContentLoaded',pv,{once:true});addEventListener('hashchange',pv);
 try{new PerformanceObserver(function(l){var e=l.getEntries();lcp=Math.round(e[e.length-1].startTime)}).observe({type:'largest-contentful-paint',buffered:true});
 new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(!e.hadRecentInput)cls+=e.value})}).observe({type:'layout-shift',buffered:true})}catch(e){}
 addEventListener('scroll',function(){var s=(scrollY+innerHeight)/de.scrollHeight*100;if(s>ms)ms=s},{passive:true});
@@ -66,7 +66,13 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
     <nav class="nav" aria-label="Primary">
       <a href="index.html" class="nav-logo" aria-label="Harry Cassidy, home"><svg class="nav-mark" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 11.19c5.65 0 8.61-6.28 5.98-10.64-.17-.29.15-.69.43-.51C21.77 2.19 24 5.99 24 10.26c0 2.91-1 5.5-2.76 7.58l-3.11-1.07c.6-.56 1.12-1.2 1.55-1.9.98-1.6-1.22-2.59-2.92-1.78-1.44.69-3.05 1.08-4.75 1.08s-3.31-.39-4.75-1.08c-1.69-.81-3.89.17-2.92 1.78.42.69.94 1.33 1.55 1.9l-3.13 1.08C1 15.76 0 13.18 0 10.26 0 5.99 2.23 2.19 5.59.04c.28-.18.6.22.43.51C3.39 4.9 6.35 11.19 12 11.19z"/></svg></a>
 
-      <ul class="nav-links">
+      <button type="button" class="nav-toggle" aria-controls="nav-links" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li><a href="timeline.html" class="nav-link">Who am I?</a></li>
         <li class="nav-item"><button type="button" class="nav-link nav-drop" aria-expanded="false" aria-controls="menu-monsters">Monsters<svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -102,12 +108,6 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
           </div></div></li>
         <li><a href="index.html#contact" class="nav-link">Contact</a></li>
       </ul>
-
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
     </nav>
   </header>
 
@@ -227,22 +227,24 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
               </div>
               <p>Everything you do in Git is moving work from one of these places to another. <strong><code>commit</code></strong> saves from working directory into your local repo. <strong><code>push</code></strong> sends your local repo up to GitHub. <strong><code>pull</code></strong> brings GitHub's version down to you. Memorize that sentence.</p>
               <h3>Core vocab</h3>
-              <table>
-                <thead>
-                  <tr><th>Term</th><th>What it means in plain English</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><code>repository</code> (repo)</td><td>A project folder that Git is tracking.</td></tr>
-                  <tr><td><code>commit</code></td><td>A labelled snapshot of your project at one moment in time. The basic unit of history.</td></tr>
-                  <tr><td><code>branch</code></td><td>A parallel line of work. Your experiments don't affect the main version until you merge them in.</td></tr>
-                  <tr><td><code>main</code></td><td>The default branch. Treat it as the "known-working" version.</td></tr>
-                  <tr><td><code>clone</code></td><td>Download a complete copy of a repo to your machine for the first time.</td></tr>
-                  <tr><td><code>push / pull</code></td><td>Upload your commits to GitHub / download everyone else's.</td></tr>
-                  <tr><td><code>merge</code></td><td>Combine two branches into one.</td></tr>
-                  <tr><td><code>pull request</code> (PR)</td><td>A GitHub feature that proposes merging one branch into another, with a discussion and review attached.</td></tr>
-                  <tr><td><code>conflict</code></td><td>Git's way of saying "two people changed the same line; a human has to decide which version wins."</td></tr>
-                </tbody>
-              </table>
+              <div class="guide-table" role="region" aria-label="Core vocabulary" tabindex="0">
+                <table>
+                  <thead>
+                    <tr><th>Term</th><th>What it means in plain English</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>repository</code> (repo)</td><td>A project folder that Git is tracking.</td></tr>
+                    <tr><td><code>commit</code></td><td>A labelled snapshot of your project at one moment in time. The basic unit of history.</td></tr>
+                    <tr><td><code>branch</code></td><td>A parallel line of work. Your experiments don't affect the main version until you merge them in.</td></tr>
+                    <tr><td><code>main</code></td><td>The default branch. Treat it as the "known-working" version.</td></tr>
+                    <tr><td><code>clone</code></td><td>Download a complete copy of a repo to your machine for the first time.</td></tr>
+                    <tr><td><code>push / pull</code></td><td>Upload your commits to GitHub / download everyone else's.</td></tr>
+                    <tr><td><code>merge</code></td><td>Combine two branches into one.</td></tr>
+                    <tr><td><code>pull request</code> (PR)</td><td>A GitHub feature that proposes merging one branch into another, with a discussion and review attached.</td></tr>
+                    <tr><td><code>conflict</code></td><td>Git's way of saying "two people changed the same line; a human has to decide which version wins."</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
 
             <div class="ornament">§ § §</div>
@@ -371,7 +373,7 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
               <span class="section-num">§ 06</span>
               <h2>Branching: working in parallel</h2>
               <p>If your whole group commits directly to <code>main</code>, you'll collide constantly. Branches let each person (or each feature) have its own line of work. When it's ready, you merge it in.</p>
-                <img src="assets/images/githubTimeline.png" alt="github branching timeline visual">
+                <img src="assets/images/githubTimeline.png" alt="Git branches and merges over time" width="1005" height="255" loading="lazy">
               <h3>The loop</h3>
               <pre data-label="terminal"><span class="tok-cmt"># 1. Start from an up-to-date main</span>
 <span class="tok-cmd">git</span> checkout main
@@ -530,19 +532,21 @@ data/*.csv
               <span class="section-num">§ 11</span>
               <h2>Team norms to agree on.</h2>
               <p>Most Git disasters are not technical, they're social. Have this conversation with your group in the first or second meeting, write the answers in your README, and refer back to it.</p>
-              <table>
-                <thead><tr><th>Question</th><th>Typical small-group answer</th></tr></thead>
-                <tbody>
-                  <tr><td>Who can push directly to <code>main</code>?</td><td>Nobody. Everything goes through a PR.</td></tr>
-                  <tr><td>How many reviewers per PR?</td><td>At least one other teammate.</td></tr>
-                  <tr><td>How often should we pull?</td><td>Every time we sit down to work.</td></tr>
-                  <tr><td>What do branch names look like?</td><td><code>feature/*</code>, <code>fix/*</code>, <code>docs/*</code></td></tr>
-                  <tr><td>What's our commit-message style?</td><td>Imperative verb, ≤70 chars, explains <em>why</em>.</td></tr>
-                  <tr><td>When do PRs get merged?</td><td>Once one teammate has approved and CI (if any) is green.</td></tr>
-                  <tr><td>Where do we track tasks?</td><td>GitHub Issues, one board per milestone.</td></tr>
-                  <tr><td>What happens when someone is stuck?</td><td>Ask in group chat, no need to struggle silently.</td></tr>
-                </tbody>
-              </table>
+              <div class="guide-table" role="region" aria-label="Team norms" tabindex="0">
+                <table>
+                  <thead><tr><th>Question</th><th>Typical small-group answer</th></tr></thead>
+                  <tbody>
+                    <tr><td>Who can push directly to <code>main</code>?</td><td>Nobody. Everything goes through a PR.</td></tr>
+                    <tr><td>How many reviewers per PR?</td><td>At least one other teammate.</td></tr>
+                    <tr><td>How often should we pull?</td><td>Every time we sit down to work.</td></tr>
+                    <tr><td>What do branch names look like?</td><td><code>feature/*</code>, <code>fix/*</code>, <code>docs/*</code></td></tr>
+                    <tr><td>What's our commit-message style?</td><td>Imperative verb, ≤70 chars, explains <em>why</em>.</td></tr>
+                    <tr><td>When do PRs get merged?</td><td>Once one teammate has approved and CI (if any) is green.</td></tr>
+                    <tr><td>Where do we track tasks?</td><td>GitHub Issues, one board per milestone.</td></tr>
+                    <tr><td>What happens when someone is stuck?</td><td>Ask in group chat, no need to struggle silently.</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
 
             <section id="mistakes">
@@ -664,6 +668,6 @@ data/*.csv
       <p>Harry Cassidy &copy; <span id="year">2026</span> <span class="footer-note">This site collects just a little data :)</span></p>
     </div>
   </footer>
-  <script src="js/main.js?v=20" defer></script>
+  <script src="js/main.js?v=21" defer></script>
 </body>
 </html>
