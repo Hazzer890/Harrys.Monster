@@ -246,7 +246,7 @@ body {
   }
 }
 #menu-guides { grid-template-columns: repeat(2, 1fr); }
-#menu-monsters { grid-template-columns: repeat(4, 1fr); }
+#menu-tools { grid-template-columns: repeat(4, 1fr); }
 .nav-tile {
   display: flex;
   flex-direction: column;
