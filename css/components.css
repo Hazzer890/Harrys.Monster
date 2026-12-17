@@ -98,22 +98,50 @@ a.glass:hover,
 .card-link:hover { color: var(--accent); }
 .card-link:hover span { transform: translateX(5px); }
 
-/* ---------- Explore cards (experience / guides) ---------- */
-.explore-card {
-  display: block;
-  padding: 30px;
-  position: relative;
-}
-.explore-card h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; }
-.explore-card p { color: var(--ink-soft); margin: 0 0 18px; font-size: 0.95rem; }
-.explore-go {
-  position: absolute;
-  top: 26px; right: 28px;
-  font-size: 1.4rem;
+/* ---------- Home boxes ----------
+   A project card with a header row that says what kind of thing it is, built
+   from the nav's icon circle. Tools and Guides carry their own links as chips. */
+.box-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
   color: var(--accent);
-  transition: transform 0.25s var(--ease);
+  margin: 0 0 18px;
 }
-.explore-card:hover .explore-go { transform: translate(4px, -4px); }
+.box .card-title { font-size: 1.6rem; }
+.box .card-body { font-size: 1rem; }
+/* The photo fills the left of the card at whatever height the text makes it. */
+.box-4788 { padding: 0; overflow: hidden; }
+.box-photo { position: absolute; top: 0; left: 0; width: 44%; height: 100%; object-fit: cover; }
+.box-text { display: flex; flex-direction: column; margin-left: 44%; padding: clamp(24px, 3vw, 34px); }
+.chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.box-guides .chips { grid-template-columns: 1fr; }
+.chip {
+  position: relative; /* above the card's stretched link */
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #e8edf4;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background 0.2s;
+}
+.chip:hover { background: #dbe2ec; }
+.chip .nav-tile-icon { flex: none; width: 30px; height: 30px; }
+.chip .nav-tile-icon svg { width: 15px; height: 15px; }
+.box-tools .chip { font-family: var(--font-mono); font-size: 0.85rem; }
 
 /* ---------- Contact form ---------- */
 .contact-intro { color: var(--ink-soft); max-width: 52ch; margin: 0 0 32px; }

@@ -381,11 +381,10 @@ body {
 .about-layout { position: relative; }
 .about-panel { padding: clamp(28px, 4vw, 48px); }
 
-/* ---------- Projects: irregular mosaic — the heading is one tile in it ----------
-   The cards are direct grid items (the list wrapper goes `display: contents`),
-   so each one picks its own span and the rows stagger instead of stacking in a
-   single right-hand column. */
-.projects-layout {
+/* ---------- Home: heading tile and boxes on a six-column grid ----------
+   Each box is placed by name, so the rows stagger and the Now box can be
+   switched on without moving the others. */
+.home-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: clamp(22px, 2.8vw, 38px);
@@ -409,18 +408,19 @@ body {
   color: var(--ink-mute);
   margin-top: 26px;
 }
+.box-4788   { grid-column: 3 / span 4; }
+.box-ptt    { grid-column: 1 / span 3; }
+.box-tuning { grid-column: 4 / span 3; margin-top: clamp(0px, 5vw, 64px); }
+.box-tools  { grid-column: 1 / span 4; }
+.box-guides { grid-column: 5 / span 2; margin-top: clamp(0px, 4vw, 48px); }
+.box-now    { grid-column: 1 / span 3; }
+.box-about  { grid-column: 4 / span 3; margin-top: clamp(0px, 2.5vw, 30px); }
+.home-grid:not(:has(.box-now)) .box-about { grid-column: 2 / span 4; margin-top: 0; }
+
 .projects-list {
   display: grid;
   gap: 26px;
 }
-/* Inside the mosaic the wrapper is transparent, so the cards themselves land
-   in .projects-layout's grid. */
-.projects-layout > .projects-list { display: contents; }
-.projects-layout .project-wrap:nth-child(1) { grid-column: 3 / span 4; }
-.projects-layout .project-wrap:nth-child(2) { grid-column: 1 / span 3; }
-.projects-layout .project-wrap:nth-child(3) { grid-column: 4 / span 3; margin-top: clamp(0px, 5vw, 64px); }
-.projects-layout .project-wrap:nth-child(4) { grid-column: 2 / span 3; margin-top: clamp(0px, 2.5vw, 30px); }
-.projects-layout .project-wrap:nth-child(5) { grid-column: 4 / span 3; margin-top: clamp(0px, 1.5vw, 18px); }
 
 /* Hub pages (guides/timeline) put the list straight under .section — cap its
    width so single-column cards keep a readable measure, and keep the old
@@ -439,15 +439,6 @@ body {
   align-items: start;
 }
 .card-grid .project-wrap:nth-child(even) { margin-top: clamp(0px, 4vw, 44px); }
-
-/* ---------- Explore: asymmetric pair, second card drops low ---------- */
-.explore {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 20px;
-  align-items: start;
-}
-.explore-card:nth-child(2) { margin-top: 56px; }
 
 /* ---------- Contact: right-shifted panel ---------- */
 .contact-panel {

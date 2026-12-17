@@ -37,7 +37,9 @@ def main():
     for name, html in text.items():
         if "cv.pdf" in html:
             fails.append(f"{name}: references cv.pdf")
-        for ref in re.findall(r'\b(?:href|src)="([^"]+)"', html):
+        # Commented-out markup (the homepage's NOW-SLOT) is not live, so its links don't count.
+        live = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+        for ref in re.findall(r'\b(?:href|src)="([^"]+)"', live):
             if re.match(r"(https?:|mailto:|tel:|data:|//)", ref):
                 continue
             path, _, frag = ref.partition("#")

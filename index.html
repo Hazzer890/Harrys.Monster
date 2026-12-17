@@ -26,9 +26,9 @@
   <link rel="preload" as="image" href="assets/images/sky-1000.webp?v=13" media="(max-width: 600px)">
   <link rel="stylesheet" href="css/reset.css?v=14">
   <link rel="stylesheet" href="css/variables.css?v=14">
-  <link rel="stylesheet" href="css/layout.css?v=18">
-  <link rel="stylesheet" href="css/components.css?v=17">
-  <link rel="stylesheet" href="css/responsive.css?v=16">
+  <link rel="stylesheet" href="css/layout.css?v=19">
+  <link rel="stylesheet" href="css/components.css?v=18">
+  <link rel="stylesheet" href="css/responsive.css?v=17">
 <script>
 (function(){var A='https://analytics.harrys.monster/e',v;
 try{v=localStorage.getItem('_aid')||crypto.randomUUID();localStorage.setItem('_aid',v)}catch(e){v='anon'}
@@ -118,7 +118,7 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
       <h1 class="hero-name">Harry Cassidy</h1>
 
       <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#work" class="btn btn-primary">View My Work</a>
         <a href="#contact" class="btn btn-ghost">Get In Touch</a>
       </div>
     </section>
@@ -134,114 +134,91 @@ window.track=function(n,p){send({t:'custom',name:n,props:p})};
       <p class="about-intro glass">I'm a mechatronics and computer science student in Perth. I tutor embedded systems labs, mentor two student robotics teams, and most of what I build starts with someone who has a problem and ends when it works for them, these days with AI doing a lot of the typing. A few of those are written up below.</p>
     </section>
 
-    <!-- ===== PROJECTS: heading tile + mosaic of cards ===== -->
-    <section id="projects" class="section">
-      <div class="projects-layout">
+    <!-- ===== WORK: heading tile + boxes, each to a different part of the site ===== -->
+    <section id="work" class="section">
+      <div class="home-grid">
         <div class="projects-rail glass">
           <div class="section-head">
             <span class="section-index">01</span>
-            <h2 class="section-title">Projects</h2>
+            <h2 class="section-title">Look around</h2>
           </div>
-          <p class="projects-rail-note">Robots, teams and software, and the people I built them with.</p>
+          <p class="projects-rail-note">Projects, tools and guides, and a bit about me.</p>
           <a href="projects.html" class="projects-rail-count">All projects &rarr;</a>
         </div>
 
-        <div class="projects-list">
-
-          <div class="project-wrap">
-            <article class="card glass">
-              <p class="card-index">01</p>
-              <h3 class="card-title">FRC Team 4788</h3>
-              <p class="card-body">
-                I joined Curtin's high school robotics program as a student in 2016 and have been lead mentor of Team 4788 since 2021. That's 30+ students and 15+ volunteer mentors each season, and in 2025 the team won its division at the FIRST Championship in Houston.
-              </p>
-              <div class="tags">
-                <span>Mentoring</span>
-                <span>FIRST Robotics</span>
-              </div>
-              <a href="team-4788.html" class="card-link">Read the case study <span aria-hidden="true">&rarr;</span></a>
-            </article>
+        <article class="card glass box box-4788">
+          <img class="box-photo" src="assets/team/gupx-2025.webp" alt="A robot with red 4788 bumpers on a competition field" width="1207" height="891" loading="lazy" decoding="async">
+          <div class="box-text">
+            <p class="box-head"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#users"/></svg></span>Project</p>
+            <h3 class="card-title">FRC Team 4788</h3>
+            <p class="card-body">I've been lead mentor of Team 4788 since 2021. In 2025 the team won its division at the FIRST Championship in Houston.</p>
+            <a href="team-4788.html" class="card-link">Read the case study <span aria-hidden="true">&rarr;</span></a>
           </div>
+        </article>
 
-          <div class="project-wrap">
-            <article class="card glass">
-              <p class="card-index">02</p>
-              <h3 class="card-title">Power the Town</h3>
-              <p class="card-body">
-                A renewable energy game for school groups, teams plug solar, wind and battery boards into a town and try to keep the lights on. I designed the boards, wrote the firmware and built a browser version.
-              </p>
-              <div class="tags">
-                <span>Outreach</span>
-                <span>PCB design</span>
-                <span>Arduino</span>
-              </div>
-              <a href="power-the-town.html" class="card-link">Read the case study <span aria-hidden="true">&rarr;</span></a>
-            </article>
+        <article class="card glass box box-ptt">
+          <p class="box-head"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#bolt"/></svg></span>Project</p>
+          <h3 class="card-title">Power the Town</h3>
+          <p class="card-body">A renewable energy game for school groups, teams plug solar, wind and battery boards into a town and try to keep the lights on.</p>
+          <a href="power-the-town.html" class="card-link">Read the case study <span aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="card glass box box-tuning">
+          <p class="box-head"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#sliders"/></svg></span>Project</p>
+          <h3 class="card-title">Agentic model tuning</h3>
+          <p class="card-body">An agent that ran 21 rounds of model search for a Machine Learning assignment and logged its reasoning each time.</p>
+          <a href="agentic-tuning.html" class="card-link">Read the case study <span aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="card glass box box-tools">
+          <p class="box-head"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#box"/></svg></span>Tools</p>
+          <h3 class="card-title">Twelve small web tools</h3>
+          <p class="card-body">I needed to do something small and it was quicker to build my own. Anyone can use them.</p>
+          <div class="chips">
+              <a href="https://pdf.harrys.monster" class="chip" target="_blank" rel="noopener"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#file"/></svg></span>pdf</a>
+              <a href="https://metadata.harrys.monster" class="chip" target="_blank" rel="noopener"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#tag"/></svg></span>metadata</a>
+              <a href="https://send.harrys.monster" class="chip" target="_blank" rel="noopener"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#plane"/></svg></span>send</a>
+              <a href="https://dl.harrys.monster" class="chip" target="_blank" rel="noopener"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#download"/></svg></span>dl</a>
+              <a href="https://mp3.harrys.monster" class="chip" target="_blank" rel="noopener"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#music"/></svg></span>mp3</a>
+              <a href="https://facecutout.harrys.monster" class="chip" target="_blank" rel="noopener"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#face"/></svg></span>facecutout</a>
+              <a href="https://timetable.harrys.monster" class="chip" target="_blank" rel="noopener"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg></span>timetable</a>
+              <a href="https://eggs.harrys.monster" class="chip" target="_blank" rel="noopener"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#egg"/></svg></span>eggs</a>
+              <a href="https://dope.harrys.monster" class="chip" target="_blank" rel="noopener"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#pill"/></svg></span>dope</a>
+              <a href="https://grillion.harrys.monster" class="chip" target="_blank" rel="noopener"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#flame"/></svg></span>grillion</a>
+              <a href="https://grace.harrys.monster" class="chip" target="_blank" rel="noopener"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#heart"/></svg></span>grace</a>
+              <a href="https://analytics.harrys.monster" class="chip" target="_blank" rel="noopener"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#chart"/></svg></span>analytics</a>
           </div>
+          <a href="tools.html" class="card-link">About the tools <span aria-hidden="true">&rarr;</span></a>
+        </article>
 
-          <div class="project-wrap">
-            <article class="card glass">
-              <p class="card-index">03</p>
-              <h3 class="card-title">Agentic model tuning</h3>
-              <p class="card-body">
-                An agent that ran 21 rounds of model search for a Machine Learning assignment and logged its reasoning each time. The final ensemble took the Kaggle error from 0.159 to 0.134.
-              </p>
-              <div class="tags">
-                <span>Python</span>
-                <span>Claude API</span>
-              </div>
-              <a href="agentic-tuning.html" class="card-link">Read the case study <span aria-hidden="true">&rarr;</span></a>
-            </article>
+        <article class="card glass box box-guides">
+          <p class="box-head"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#book"/></svg></span>Guides</p>
+          <h3 class="card-title">Practical walkthroughs</h3>
+          <p class="card-body">Collected so the next person doesn't have to learn the hard way.</p>
+          <div class="chips">
+              <a href="guide-to-github.html" class="chip"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#branch"/></svg></span>The Small-Group GitHub Guide</a>
+              <a href="guide-to-msp430.html" class="chip"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#chip"/></svg></span>Guide to Using the MSP430</a>
+              <a href="guide-to-ssh-curtin.html" class="chip"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#terminal"/></svg></span>SSH into Curtin CS Labs with VSCode</a>
           </div>
+          <a href="guides.html" class="card-link">All guides <span aria-hidden="true">&rarr;</span></a>
+        </article>
 
-          <div class="project-wrap">
-            <article class="card glass">
-              <p class="card-index">04</p>
-              <h3 class="card-title">Robot arm cannon</h3>
-              <p class="card-body">
-                A WX250s robot arm that aims and fires a cannon from a PlayStation controller, built in ROS 2 for Robot Manipulation Project at Curtin.
-              </p>
-              <div class="tags">
-                <span>ROS 2</span>
-                <span>Kinematics</span>
-              </div>
-              <a href="robot-arm.html" class="card-link">Read the case study <span aria-hidden="true">&rarr;</span></a>
-            </article>
-          </div>
+        <!-- NOW-SLOT: the voice branch adds now.html. Uncomment this box at merge
+             (and reword it to suit); the grid already has a place for it.
+        <article class="card glass box box-now">
+          <p class="box-head"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg></span>Now</p>
+          <h3 class="card-title">What I'm doing now</h3>
+          <p class="card-body">What I'm building, mentoring and reading at the moment.</p>
+          <a href="now.html" class="card-link">Read the now page <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        -->
 
-          <div class="project-wrap">
-            <article class="card glass">
-              <p class="card-index">05</p>
-              <h3 class="card-title">WARES</h3>
-              <p class="card-body">
-                Robotics parts for WA schools and universities, co-founded in 2024. The business, the brand I drew for it on a $0 budget, and what I learned moving production to suppliers.
-              </p>
-              <div class="tags">
-                <span>Co-founder</span>
-                <span>Brand identity</span>
-              </div>
-              <a href="wares.html" class="card-link">Read the case study <span aria-hidden="true">&rarr;</span></a>
-            </article>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== EXPLORE: experience + guides ===== -->
-    <section class="section">
-      <div class="explore">
-        <a href="timeline.html" class="explore-card glass">
-          <h3>Experience</h3>
-          <p>Curious about my journey? Check out my education and work timeline.</p>
-          <span class="btn btn-primary">View My Experience</span>
-          <span class="explore-go" aria-hidden="true">&rarr;</span>
-        </a>
-        <a href="guides.html" class="explore-card glass">
-          <h3>Guides</h3>
-          <p>Writing and walkthroughs on building with AI and the tools around it.</p>
-          <span class="explore-go" aria-hidden="true">&rarr;</span>
-        </a>
+        <article class="card glass box box-about">
+          <p class="box-head"><span class="nav-tile-icon"><svg aria-hidden="true"><use href="assets/icons.svg#compass"/></svg></span>About</p>
+          <h3 class="card-title">Who am I?</h3>
+          <p class="card-body">I've been part of Curtin's high school robotics program since 2016, first as a student and since 2021 as lead mentor of Team 4788.</p>
+          <a href="timeline.html" class="card-link">My education and work timeline <span aria-hidden="true">&rarr;</span></a>
+        </article>
       </div>
     </section>
 
