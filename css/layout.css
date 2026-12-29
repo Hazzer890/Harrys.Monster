@@ -415,7 +415,9 @@ body {
 .box-guides { grid-column: 5 / span 2; margin-top: clamp(0px, 4vw, 48px); }
 .box-now    { grid-column: 1 / span 3; }
 .box-about  { grid-column: 4 / span 3; margin-top: clamp(0px, 2.5vw, 30px); }
-.home-grid:not(:has(.box-now)) .box-about { grid-column: 2 / span 4; margin-top: 0; }
+@media (min-width: 1025px) {
+  .home-grid:not(:has(.box-now)) .box-about { grid-column: 2 / span 4; margin-top: 0; }
+}
 
 .projects-list {
   display: grid;

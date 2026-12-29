@@ -4,7 +4,7 @@
 
 @media (max-width: 1024px) {
   /* Home grid unwinds: heading on top, boxes in one plain column */
-  .home-grid { grid-template-columns: 1fr; }
+  .home-grid { grid-template-columns: minmax(0, 1fr); }
   .home-grid > :nth-child(n) { grid-column: auto; margin-top: 0; }
   .section > .projects-list > .project-wrap:nth-child(odd)  { margin-right: 0; }
   .section > .projects-list > .project-wrap:nth-child(even) { margin-left: 0; }
@@ -107,7 +107,9 @@
 @media (max-width: 600px) {
   .box-photo { position: static; width: 100%; height: auto; aspect-ratio: 16 / 9; }
   .box-text { margin-left: 0; }
-  .chips { grid-template-columns: repeat(2, 1fr); }
+  .chips { grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); }
+  .box-tools .chip { gap: 7px; padding: 8px; font-size: 0.78rem; }
+  .box-tools .chip .nav-tile-icon { width: 26px; height: 26px; }
 }
 
 @media (max-width: 380px) {

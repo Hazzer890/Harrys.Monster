@@ -68,15 +68,15 @@ def menu(name, label, tiles, active, current):
 
 
 def link(href, label, active=False):
-    on = " active" if active else ""
+    on = ' active" aria-current="page' if active else ""
     return f'        <li><a href="{href}" class="nav-link{on}">{label}</a></li>'
 
 
 def links(page):
     tools = [(f"https://{name}.harrys.monster", icon, name) for icon, name in TOOLS]
     items = [
-        menu("projects", "Projects", FEATURED, page in PROJECT_PAGES, page),
-        menu("tools", "Monster Tools", tools, False, page),
+        menu("projects", "Projects", FEATURED, page in PROJECT_PAGES and page != "tools.html", page),
+        menu("tools", "Monster Tools", tools, page == "tools.html", page),
         menu("guides", "Guides", GUIDES, page in GUIDE_PAGES, page),
     ]
     # The now page arrives with the voice branch; its link turns on once the file exists.
