@@ -76,7 +76,7 @@ def links(page):
     tools = [(f"https://{name}.harrys.monster", icon, name) for icon, name in TOOLS]
     items = [
         menu("projects", "Projects", FEATURED, page in PROJECT_PAGES, page),
-        menu("tools", "Tools", tools, False, page),
+        menu("tools", "Monster Tools", tools, False, page),
         menu("guides", "Guides", GUIDES, page in GUIDE_PAGES, page),
     ]
     # The now page arrives with the voice branch; its link turns on once the file exists.
